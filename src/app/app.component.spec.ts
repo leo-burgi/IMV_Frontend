@@ -71,7 +71,7 @@ describe('AppComponent', () => {
   it('crea una cuenta desde el DOM sin enviar roles ni conservar la contraseña', fakeAsync(() => {
     const fixture = TestBed.createComponent(AppComponent); fixture.detectChanges();
     const backend = TestBed.inject(HttpTestingController);
-    backend.expectOne(environment.apiUrl + '/auth/me').flush({ Autenticado: true, IdUsuarioAplicacion: 1, MetodoIngreso: 'Windows', NombreMostrar: 'IMV', Iniciales: 'IM', Roles: ['Admin'] });
+    backend.expectOne(environment.apiUrl + '/auth/me').flush({ Autenticado: true, IdUsuarioAplicacion: 1, MetodoIngreso: 'Windows', NombreMostrar: 'IMV', Iniciales: 'IM', Roles: ['Desarrollador'] });
     fixture.detectChanges(); fixture.componentInstance.menuUsuarioAbierto = true; fixture.componentInstance.panelUsuario = 'usuarios';
     fixture.detectChanges(); tick();
     const completar = (id: string, valor: string) => { const input = fixture.nativeElement.querySelector(id) as HTMLInputElement; input.value = valor; input.dispatchEvent(new Event('input')); };
@@ -88,6 +88,14 @@ describe('AppComponent', () => {
     req.flush({ IdUsuarioAplicacion: 3 }); backend.expectOne(environment.apiUrl + '/seguridad/usuarios').flush([]);
     fixture.detectChanges(); expect(fixture.nativeElement.textContent).toContain('Cuenta IMV creada sin roles'); fixture.destroy();
   }));
+  it('oculta el alta de usuarios a Notarial', () => {
+    const fixture = TestBed.createComponent(AppComponent); fixture.detectChanges();
+    TestBed.inject(HttpTestingController).expectOne(environment.apiUrl + '/auth/me').flush({ Autenticado: true, IdUsuarioAplicacion: 1, MetodoIngreso: 'Windows', NombreMostrar: 'IMV', Iniciales: 'IM', Roles: ['Notarial'] });
+    fixture.detectChanges(); fixture.componentInstance.menuUsuarioAbierto = true; fixture.componentInstance.panelUsuario = 'usuarios'; fixture.detectChanges();
+    expect(fixture.componentInstance.puedeAdministrarUsuarios()).toBeFalse();
+    expect(fixture.nativeElement.querySelector('form[aria-label="Alta de cuenta IMV"]')).toBeNull();
+    fixture.destroy();
+  });
   it('debe crear la aplicación'  , () => {
     const fixture = TestBed.createComponent(AppComponent);
     expect(fixture.componentInstance).toBeTruthy();

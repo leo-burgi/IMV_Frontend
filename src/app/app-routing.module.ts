@@ -5,7 +5,7 @@ import { CambiosGuard } from './core/auth/cambios.guard';
 import { AccesoGuard } from './core/auth/acceso.guard';
 const routes: Routes = [
   { path: '', redirectTo: 'bienvenida', pathMatch: 'full' },
-  { path: 'bienvenida', component: SeccionComponent, canActivate: [AccesoGuard], canDeactivate: [CambiosGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange', data: { roles: [] } },
+  { path: 'bienvenida', component: SeccionComponent, canActivate: [AccesoGuard], canDeactivate: [CambiosGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange', data: { roles: [], accesoComun: true } },
   { path: 'home', component: SeccionComponent, canActivate: [AccesoGuard], canDeactivate: [CambiosGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange', data: { roles: ['Administrativo'] } },
   { path: 'planes', component: SeccionComponent, canActivate: [AccesoGuard], canDeactivate: [CambiosGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange', data: { roles: ['Administrativo'] } },
   { path: 'barrios', component: SeccionComponent, canActivate: [AccesoGuard], canDeactivate: [CambiosGuard], runGuardsAndResolvers: 'paramsOrQueryParamsChange', data: { roles: ['Administrativo'] } },

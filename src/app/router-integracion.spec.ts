@@ -1,3 +1,4 @@
+import { AccesoGuard } from './core/auth/acceso.guard';
 import { NO_ERRORS_SCHEMA, NgZone } from '@angular/core';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
@@ -47,4 +48,17 @@ describe('Navegación integrada y permisos', () => {
     expect(fixture.componentInstance.seccionActiva).toBe('personas');
     fixture.destroy();
   }));
+  it('exige permisos explicitos en las secciones', () => {
+    const rutas = TestBed.inject(Router).config.filter(r => !r.redirectTo);
+    expect(rutas.length).toBeGreaterThan(0);
+    rutas.forEach(r => {
+      expect(r.canActivate).toContain(AccesoGuard);
+      expect(Array.isArray(r.data?.roles)).toBeTrue();
+      if (r.path === 'bienvenida') {
+        expect(r.data?.accesoComun).toBe(true);
+      } else {
+        expect(r.data?.roles.length).toBeGreaterThan(0);
+      }
+    });
+  });
 });

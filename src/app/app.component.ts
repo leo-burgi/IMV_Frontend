@@ -57,11 +57,12 @@ export class AppComponent implements OnInit, OnDestroy {
   guardandoSeguridad = false;
   claveActual = '';
   claveNueva = '';
-  readonly rolesDisponibles = ['Admin', 'Administrativo', 'Notarial', 'Contable'];
+  readonly rolesDisponibles = ['Admin', 'Administrativo', 'Notarial', 'Contable', 'JefeArea', 'Desarrollador'];
   private reloj: any;
   private rutas?: Subscription;
   private sesion?: Subscription;
   puede(rol: string): boolean { return !!this.auth.usuario?.Roles?.some(r => r === 'Admin' || r === rol); }
+  puedeAdministrarUsuarios(): boolean { const roles = this.auth.usuario?.Roles || []; return roles.indexOf('Desarrollador') >= 0 && roles.indexOf('JefeArea') < 0; }
   cargarUsuarios(): void {
     this.panelUsuario = 'usuarios'; this.errorSeguridad = '';
     this.http.get<any[]>(environment.apiUrl + '/seguridad/usuarios').subscribe(

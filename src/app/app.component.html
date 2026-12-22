@@ -60,7 +60,7 @@
           <button type="button" [attr.aria-current]="panelUsuario === 'perfil' ? 'page' : null" (click)="panelUsuario = 'perfil'">Mi perfil</button>
           <button type="button" [attr.aria-current]="panelUsuario === 'configuracion' ? 'page' : null" (click)="panelUsuario = 'configuracion'">Configuración</button>
           <button type="button" [attr.aria-current]="panelUsuario === 'sesion' ? 'page' : null" (click)="panelUsuario = 'sesion'">Sesión</button>
-          <button type="button" *ngIf="puede('Admin')" [attr.aria-current]="panelUsuario === 'usuarios' ? 'page' : null" (click)="cargarUsuarios()">Administración de usuarios</button>
+          <button type="button" *ngIf="puedeAdministrarUsuarios()" [attr.aria-current]="panelUsuario === 'usuarios' ? 'page' : null" (click)="cargarUsuarios()">Administración de usuarios</button>
         </nav>
         <div class="imv-user-panel__content">
         <div class="imv-user-section" *ngIf="panelUsuario === 'perfil'">
@@ -88,11 +88,11 @@
           <p *ngIf="auth.usuario?.ExpiraUtc">Vencimiento: {{ auth.usuario.ExpiraUtc | date:'short' }}</p>
           <p>La salida revoca todas tus sesiones de IMV. La sesión Windows del equipo permanece abierta.</p>
         </div>
-        <div class="imv-user-section imv-user-administration" *ngIf="panelUsuario === 'usuarios' && puede('Admin')">
+        <div class="imv-user-section imv-user-administration" *ngIf="panelUsuario === 'usuarios' && puedeAdministrarUsuarios()">
           <h2>Administración de usuarios</h2><p>Guardar revoca todas las sesiones del usuario. No se puede quitar el último Admin activo.</p>
           <form class="imv-user-card imv-user-create" (ngSubmit)="crearUsuarioLocal()" #altaLocalForm="ngForm" aria-label="Alta de cuenta IMV">
             <h3>{{ idAltaLocal ? 'Habilitar ingreso IMV en identidad existente' : 'Crear cuenta IMV' }}</h3>
-            <p>{{ idAltaLocal ? 'Se mantiene el identificador y los roles existentes. Se revocarán sus sesiones.' : 'La cuenta nace habilitada y sin roles: no puede acceder a módulos hasta que un Admin le asigne permisos.' }}</p>
+            <p>{{ idAltaLocal ? 'Se mantiene el identificador y los roles existentes. Se revocarán sus sesiones.' : 'La cuenta nace habilitada y sin roles: no puede acceder a módulos hasta que un Desarrollador le asigne permisos.' }}</p>
             <label for="alta-local-nombre">Nombre para mostrar</label>
             <input id="alta-local-nombre" name="altaLocalNombre" [(ngModel)]="nombreAltaLocal" required maxlength="100" [readOnly]="!!idAltaLocal" autocomplete="off" />
             <label for="alta-local-usuario">Usuario IMV</label>
